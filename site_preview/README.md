@@ -18,3 +18,4 @@
 - 新照片在 `assets/img/products/detail/`（1200×900 與 640×480 webp，已去除供應商 logo、料號、QR code、產地字樣，無 EXIF）。第七輪已採用的產品圖未變動。
 - 手機版：寬度 ≤820px 時多欄規格表改為卡片排列；≤3 欄的規格表（`.spec.narrow`）維持表格。各頁在 390px 寬度下沒有水平捲動。
 - 產生方式：`python3 tools/build_product_pages.py`（見 `tools/README.md`）。會重建全部明細頁，並更新三語 products.html 的連結與 sitemap.xml。
+- Vercel 預覽：`vercel.json` 讓 Vercel 支援不加 .html 的網址，並套用與 `_redirects`／`_headers` 相同的轉址與安全標頭；所有頁面另加 `X-Robots-Tag: noindex`，避免預覽網址被搜尋引擎收錄。Vercel 專案的 Root Directory 需設為 `site_preview`。正式站（Cloudflare Pages）仍依 `_redirects`／`_headers`，不讀 `vercel.json`。
